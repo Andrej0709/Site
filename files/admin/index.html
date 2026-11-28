@@ -89,6 +89,9 @@
   .kind b { color: var(--text); font-size: 15px; font-weight: 600; }
   .kind span { color: var(--dim); font-size: 13px; font-weight: 500; }
   .badge { display: inline-block; padding: 1px 8px; margin-right: 6px; border-radius: 999px; font-size: 11px; font-weight: 600; font-style: normal; vertical-align: 1px; background: var(--panel-3); color: var(--muted); }
+  .exp { font-style: normal; }
+  .exp.soon { color: #f5b74a; }
+  .exp.gone { color: var(--danger); }
   .badge.final { background: color-mix(in srgb, var(--accent) 18%, var(--panel-3)); color: var(--accent); }
   @media (max-width: 640px) { .kind { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .slug-pre { font-size: 13px; padding-left: 12px; } }
@@ -229,7 +232,7 @@
         <span id="progressText">0%</span>
       </div>
       <div class="done" id="done" hidden>
-        <div class="msg">Link je spreman:</div>
+        <div class="msg">Link je spreman (važi 7 dana):</div>
         <div class="url" id="doneUrl"></div>
         <div class="row" style="margin:0">
           <button class="btn btn--sm" id="copyNew">Kopiraj link</button>
@@ -476,23 +479,41 @@
       $('#usageText').textContent = `${fmtSize(used)} od 1 GB`;
       $('#usageFill').style.width = Math.min(100, (used / STORAGE_LIMIT) * 100) + '%';
       if (!items.length) { box.innerHTML = '<p class="empty">Još nema linkova.</p>'; return; }
-      box.innerHTML = items.map((m) => `
-        <div class="item" data-id="${esc(m.id)}">
-          ${m.poster ? `<img src="${esc(m.poster)}" alt="" loading="lazy">` : '<img alt="">'}
-          <div class="t">
-            <b>${esc(m.title)}</b>
-            <span><i class="badge${m.kind === 'final' ? ' final' : ''}">${m.kind === 'final' ? 'Finalni' : 'Demo'}</i>${m.client ? esc(m.client) + ' · ' : ''}${new Date(m.created).toLocaleDateString('sr-Latn')} · ${fmtDur(m.duration)} · ${fmtSize(m.bytes)}</span>
-          </div>
-          <div class="acts">
-            <button class="btn btn--sm" data-act="copy">Kopiraj</button>
-            <a class="btn btn--ghost btn--sm" href="/${esc(m.id)}" target="_blank" rel="noopener">Otvori</a>
-            <button class="btn btn--ghost btn--sm btn--danger" data-act="del">Obriši</button>
-          </div>
-        </div>`).join('');
+      box.innerHTML = items.map(itemHtml).join('');
     } catch (err) {
       if ($('#appView').hidden) return;
       box.innerHTML = `<p class="empty msg err">${esc(err.message)}</p>`;
     }
+  }
+
+  // Links stop working 7 days after they're made; files are deleted 7 days after that.
+  const DAY = 864e5, GRACE_DAYS = 7;
+  function expiryHtml(m) {
+    if (!m.expires) return '<i class="exp">bez roka</i>';
+    const left = Date.parse(m.expires) - Date.now();
+    if (left > 0) {
+      const d = Math.ceil(left / DAY);
+      return `<i class="exp${d <= 2 ? ' soon' : ''}">ističe za ${d} ${d === 1 ? 'dan' : 'dana'}</i>`;
+    }
+    const del = Math.max(0, Math.ceil((left + GRACE_DAYS * DAY) / DAY));
+    return `<i class="exp gone">isteklo · briše se za ${del} ${del === 1 ? 'dan' : 'dana'}</i>`;
+  }
+
+  function itemHtml(m) {
+    return `
+        <div class="item" data-id="${esc(m.id)}">
+          ${m.poster ? `<img src="${esc(m.poster)}" alt="" loading="lazy">` : '<img alt="">'}
+          <div class="t">
+            <b>${esc(m.title)}</b>
+            <span><i class="badge${m.kind === 'final' ? ' final' : ''}">${m.kind === 'final' ? 'Finalni' : 'Demo'}</i>${m.client ? esc(m.client) + ' · ' : ''}${new Date(m.created).toLocaleDateString('sr-Latn')} · ${fmtDur(m.duration)} · ${fmtSize(m.bytes)} · ${expiryHtml(m)}</span>
+          </div>
+          <div class="acts">
+            <button class="btn btn--ghost btn--sm" data-act="extend" title="Link radi još 7 dana">+7 dana</button>
+            <button class="btn btn--sm" data-act="copy">Kopiraj</button>
+            <a class="btn btn--ghost btn--sm" href="/${esc(m.id)}" target="_blank" rel="noopener">Otvori</a>
+            <button class="btn btn--ghost btn--sm btn--danger" data-act="del">Obriši</button>
+          </div>
+        </div>`;
   }
 
   $('#list').addEventListener('click', async (e) => {
@@ -501,6 +522,15 @@
     const item = btn.closest('.item');
     const id = item.dataset.id;
     if (btn.dataset.act === 'copy') return copy(linkFor(id), btn);
+    if (btn.dataset.act === 'extend') {
+      btn.disabled = true; btn.textContent = '…';
+      try {
+        // Render from the response: the list itself may be cached for up to a minute.
+        const m = await api('/api/reviews?id=' + encodeURIComponent(id), { method: 'PATCH' });
+        item.outerHTML = itemHtml(m);
+      } catch (err) { alert(err.message); btn.disabled = false; btn.textContent = '+7 dana'; }
+      return;
+    }
     if (!confirm(`Obrisati „${item.querySelector('b').textContent}“? Link prestaje da radi i video se briše. Ovo ne može da se vrati.`)) return;
     btn.disabled = true; btn.textContent = 'Brišem…';
     try { await api('/api/reviews?id=' + encodeURIComponent(id), { method: 'DELETE' }); item.remove(); loadList(); }

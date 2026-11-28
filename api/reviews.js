@@ -2,10 +2,12 @@
 //   GET            list all links (+ storage used)
 //   GET ?exists=   is this link name free?
 //   POST {meta}    save the page data after the browser finished uploading
+//   PATCH ?id=     add LINK_DAYS (7) to the link's expiry
 //   DELETE ?id=    remove the link and its files
 import { list, put, del, head } from '@vercel/blob';
 import { isAdmin, json, unauthorized } from './_auth.js';
 import { SLUG as ID, isFreeName } from './_slug.js';
+import { expiresFrom, extend } from './_expiry.js';
 
 async function taken(id) {
   try { await head(`reviews/${id}/meta.json`); return true; } catch { return false; }
@@ -73,6 +75,7 @@ export async function POST(request) {
     // demo: watch only. final: the client gets a full-quality download button.
     kind: m.kind === 'final' ? 'final' : 'demo',
     created: new Date().toISOString(),
+    expires: expiresFrom(),
     w: Math.round(Number(m.w)) || 1920,
     h: Math.round(Number(m.h)) || 1080,
     duration: Number(m.duration) || 0,
@@ -95,4 +98,22 @@ export async function DELETE(request) {
   const blobs = await listAll(`reviews/${id}/`);
   if (blobs.length) await del(blobs.map((b) => b.url));
   return json({ removed: blobs.length });
+}
+
+export async function PATCH(request) {
+  if (!isAdmin(request)) return unauthorized();
+  const id = new URL(request.url).searchParams.get('id') || '';
+  if (!ID.test(id)) return json({ error: 'Bad id.' }, 400);
+  let meta;
+  try {
+    const blob = await head(`reviews/${id}/meta.json`);
+    meta = await (await fetch(blob.url, { cache: 'no-store' })).json();
+  } catch {
+    return json({ error: 'Link not found.' }, 404);
+  }
+  meta.expires = extend(meta);
+  await put(`reviews/${id}/meta.json`, JSON.stringify(meta), {
+    access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60,
+  });
+  return json(meta);
 }

@@ -3,6 +3,7 @@
 import { head } from '@vercel/blob';
 import { renderReviewPage } from './_review-page.js';
 import { SLUG } from './_slug.js';
+import { isExpired } from './_expiry.js';
 
 const HEADERS = {
   'content-type': 'text/html; charset=utf-8',
@@ -32,5 +33,6 @@ export async function GET(request) {
   } catch {
     return notFound();
   }
+  if (isExpired(meta)) return notFound();
   return new Response(renderReviewPage(meta), { status: 200, headers: HEADERS });
 }

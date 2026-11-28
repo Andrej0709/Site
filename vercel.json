@@ -1,18 +1,42 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/r/:id", "destination": "/api/review?id=:id" },
-    { "source": "/r/:id/", "destination": "/api/review?id=:id" },
-    { "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)", "destination": "/api/review?id=:id" },
-    { "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)/", "destination": "/api/review?id=:id" }
+    {
+      "source": "/r/:id",
+      "destination": "/api/review?id=:id"
+    },
+    {
+      "source": "/r/:id/",
+      "destination": "/api/review?id=:id"
+    },
+    {
+      "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)",
+      "destination": "/api/review?id=:id"
+    },
+    {
+      "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)/",
+      "destination": "/api/review?id=:id"
+    }
   ],
   "headers": [
     {
       "source": "/admin/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Referrer-Policy", "value": "no-referrer" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cleanup",
+      "schedule": "0 4 * * *"
     }
   ]
 }
