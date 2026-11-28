@@ -208,7 +208,7 @@
         </label>
         <label class="f title">Link
           <div class="slug">
-            <span class="slug-pre" id="slugPre">creativesbyandrej.design/r/</span>
+            <span class="slug-pre" id="slugPre">creativesbyandrej.design/</span>
             <input type="text" id="slug" maxlength="60" placeholder="spotify-promo-v2" autocomplete="off" spellcheck="false">
           </div>
           <span class="slug-state" id="slugState"></span>
@@ -260,7 +260,7 @@
 
   const fmtSize = (b) => b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(2) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
   const fmtDur = (s) => { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const linkFor = (id) => location.origin + '/r/' + id + '/';
+  const linkFor = (id) => location.origin + '/' + id;
   const slugify = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'dj').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'video';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -363,9 +363,9 @@
     const seq = ++slugSeq;
     slugTimer = setTimeout(async () => {
       try {
-        const { exists } = await api('/api/reviews?exists=' + encodeURIComponent(s));
+        const { exists, valid } = await api('/api/reviews?exists=' + encodeURIComponent(s));
         if (seq !== slugSeq) return;
-        exists ? setSlugState('Zauzeto, upiši drugo ime.', 'bad') : setSlugState('✓ Slobodno: ' + linkFor(s).replace(/^https?:\/\//, ''), 'ok');
+        !valid ? setSlugState('To ime koristi sajt, upiši drugo.', 'bad') : exists ? setSlugState('Zauzeto, upiši drugo ime.', 'bad') : setSlugState('✓ Slobodno: ' + linkFor(s).replace(/^https?:\/\//, ''), 'ok');
       } catch { if (seq === slugSeq) setSlugState('', ''); }
     }, 350);
   }
@@ -375,7 +375,7 @@
     $('#slug').value = t ? slugify(t) : '';
     checkSlug();
   }
-  $('#slugPre').textContent = location.host.replace(/^www\./, '') + '/r/';
+  $('#slugPre').textContent = location.host.replace(/^www\./, '') + '/';
   $('#title').addEventListener('input', syncSlug);
   $('#slug').addEventListener('input', (e) => {
     const el = e.target;
@@ -395,7 +395,8 @@
     const title = $('#title').value.trim() || file.name;
     const id = cleanSlug($('#slug').value) || slugify(title);
     try {
-      const { exists } = await api('/api/reviews?exists=' + encodeURIComponent(id));
+      const { exists, valid } = await api('/api/reviews?exists=' + encodeURIComponent(id));
+      if (!valid) throw new Error(`ime „${id}“ koristi sajt, upiši drugo.`);
       if (exists) throw new Error(`link „${id}“ je već zauzet, upiši drugi.`);
     } catch (err) {
       msg.className = 'msg err'; msg.textContent = 'Nije uspelo: ' + err.message;
@@ -484,7 +485,7 @@
           </div>
           <div class="acts">
             <button class="btn btn--sm" data-act="copy">Kopiraj</button>
-            <a class="btn btn--ghost btn--sm" href="/r/${esc(m.id)}/" target="_blank" rel="noopener">Otvori</a>
+            <a class="btn btn--ghost btn--sm" href="/${esc(m.id)}" target="_blank" rel="noopener">Otvori</a>
             <button class="btn btn--ghost btn--sm btn--danger" data-act="del">Obriši</button>
           </div>
         </div>`).join('');

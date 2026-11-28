@@ -58,7 +58,7 @@ http.createServer(async (req, res) => {
     f = path.join(f, 'index.html');
   }
   if (!fs.existsSync(f)) {
-    const r = p.match(/^\/r\/([^/]+)\/?$/); // vercel.json rewrite
+    const r = p.match(/^\/r\/([^/]+)\/?$/) || p.match(/^\/([a-z0-9-]+)\/?$/); // vercel.json rewrites
     if (r) return runFunction('review', req, res, new URL(`/api/review?id=${r[1]}`, url));
     res.writeHead(404); return res.end('not found');
   }

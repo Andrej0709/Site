@@ -5,7 +5,7 @@
 //   DELETE ?id=    remove the link and its files
 import { list, put, del, head } from '@vercel/blob';
 import { isAdmin, json, unauthorized } from './_auth.js';
-import { SLUG as ID } from './_slug.js';
+import { SLUG as ID, isFreeName } from './_slug.js';
 
 async function taken(id) {
   try { await head(`reviews/${id}/meta.json`); return true; } catch { return false; }
@@ -27,7 +27,7 @@ export async function GET(request) {
   if (!isAdmin(request)) return unauthorized();
   const want = new URL(request.url).searchParams.get('exists');
   if (want !== null) {
-    const valid = ID.test(want);
+    const valid = isFreeName(want);
     return json({ valid, exists: valid && (await taken(want)) });
   }
   let blobs;
@@ -49,7 +49,7 @@ export async function POST(request) {
   if (!isAdmin(request)) return unauthorized();
   let m;
   try { m = await request.json(); } catch { return json({ error: 'Bad request.' }, 400); }
-  if (!ID.test(m.id || '')) return json({ error: 'Bad id.' }, 400);
+  if (!isFreeName(m.id || '')) return json({ error: 'Bad id.' }, 400);
   if (await taken(m.id)) return json({ error: 'That link name is already taken.' }, 409);
 
   // Only accept files that were uploaded into this link's own folder.

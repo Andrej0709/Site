@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/r/:id", "destination": "/api/review?id=:id" },
-    { "source": "/r/:id/", "destination": "/api/review?id=:id" }
+    { "source": "/r/:id/", "destination": "/api/review?id=:id" },
+    { "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)", "destination": "/api/review?id=:id" },
+    { "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)/", "destination": "/api/review?id=:id" }
   ],
   "headers": [
     {

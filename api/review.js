@@ -1,4 +1,4 @@
-// Public review page: /r/<id>/ is rewritten here (see vercel.json).
+// Public review page: /<id> (and old /r/<id>/ links) are rewritten here (see vercel.json).
 // Links made with the old CLI live as static files in files/r/<id>/ and are served before this.
 import { head } from '@vercel/blob';
 import { renderReviewPage } from './_review-page.js';
