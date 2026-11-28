@@ -1,5 +1,5 @@
 // Admin API for review links stored in Vercel Blob under reviews/<id>/.
-//   GET            list all links (+ storage used)
+//   GET            list all links (+ storage used, + who opened them: see api/view.js)
 //   GET ?exists=   is this link name free?
 //   POST {meta}    save the page data after the browser finished uploading
 //   PATCH ?id=     add LINK_DAYS (7) to the link's expiry
@@ -13,6 +13,22 @@ async function taken(id) {
   try { await head(`reviews/${id}/meta.json`); return true; } catch { return false; }
 }
 const clean = (s, max) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+
+// views/<id>/<ms>_<session>_<stage>_<m|d>_<country>.txt → per link, one entry per visit (newest first).
+async function viewsById() {
+  const out = {};
+  for (const b of await listAll('views/')) {
+    const [, id, name = ''] = b.pathname.split('/');
+    const [ms, sid, stage, dev, cc] = name.replace(/.txt$/, '').split('_');
+    if (!sid || !stage) continue;
+    const byId = (out[id] ||= {});
+    const v = (byId[sid] ||= { at: Number(ms), dev, cc, stages: [] });
+    v.at = Math.min(v.at, Number(ms));
+    if (!v.stages.includes(stage)) v.stages.push(stage);
+  }
+  for (const id in out) out[id] = Object.values(out[id]).sort((a, b) => b.at - a.at);
+  return out;
+}
 
 async function listAll(prefix) {
   const blobs = [];
@@ -44,6 +60,8 @@ export async function GET(request) {
     })
   );
   const items = metas.filter(Boolean).sort((a, b) => String(b.created).localeCompare(String(a.created)));
+  const views = await viewsById().catch(() => ({}));
+  for (const m of items) m.views = views[m.id] || [];
   return json({ items, used });
 }
 
@@ -95,7 +113,7 @@ export async function DELETE(request) {
   if (!isAdmin(request)) return unauthorized();
   const id = new URL(request.url).searchParams.get('id') || '';
   if (!ID.test(id)) return json({ error: 'Bad id.' }, 400);
-  const blobs = await listAll(`reviews/${id}/`);
+  const blobs = [...(await listAll(`reviews/${id}/`)), ...(await listAll(`views/${id}/`))];
   if (blobs.length) await del(blobs.map((b) => b.url));
   return json({ removed: blobs.length });
 }

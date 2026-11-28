@@ -24,6 +24,8 @@ export async function GET(request) {
     if (!isDue(meta)) continue;
     const id = b.pathname.split('/')[1];
     const files = blobs.filter((x) => x.pathname.startsWith(`reviews/${id}/`));
+    const views = await list({ prefix: `views/${id}/`, limit: 1000 }).then((r) => r.blobs).catch(() => []);
+    files.push(...views);
     await del(files.map((x) => x.url));
     removed.push(id);
   }

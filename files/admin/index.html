@@ -89,6 +89,11 @@
   .kind b { color: var(--text); font-size: 15px; font-weight: 600; }
   .kind span { color: var(--dim); font-size: 13px; font-weight: 500; }
   .badge { display: inline-block; padding: 1px 8px; margin-right: 6px; border-radius: 999px; font-size: 11px; font-weight: 600; font-style: normal; vertical-align: 1px; background: var(--panel-3); color: var(--muted); }
+  .views { display: block; margin-top: 3px; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--muted); text-align: left; cursor: pointer; }
+  .views.none { color: var(--dim); cursor: default; }
+  .views.seen { color: var(--accent); }
+  .vlist { margin: 6px 0 0; padding: 0 0 0 14px; font-size: 12px; color: var(--dim); }
+  .vlist li { margin: 2px 0; }
   .exp { font-style: normal; }
   .exp.soon { color: #f5b74a; }
   .exp.gone { color: var(--danger); }
@@ -479,6 +484,7 @@
       $('#usageText').textContent = `${fmtSize(used)} od 1 GB`;
       $('#usageFill').style.width = Math.min(100, (used / STORAGE_LIMIT) * 100) + '%';
       if (!items.length) { box.innerHTML = '<p class="empty">Još nema linkova.</p>'; return; }
+      viewsCache = Object.fromEntries(items.map((m) => [m.id, m.views || []]));
       box.innerHTML = items.map(itemHtml).join('');
     } catch (err) {
       if ($('#appView').hidden) return;
@@ -499,6 +505,29 @@
     return `<i class="exp gone">isteklo · briše se za ${del} ${del === 1 ? 'dan' : 'dana'}</i>`;
   }
 
+  // Who opened the link (api/view.js). Only the admin sees this.
+  let viewsCache = {};
+  const STAGE_ORDER = ['open', 'play', 'half', 'end'];
+  const STAGE_TEXT = { open: 'samo otvorio', play: 'pokrenuo video', half: 'odgledao pola', end: 'odgledao do kraja' };
+  const best = (stages) => STAGE_ORDER.reduce((b, s) => (stages.includes(s) ? s : b), 'open');
+  function when(ms) {
+    const d = new Date(ms), t = d.toLocaleTimeString('sr-Latn', { hour: '2-digit', minute: '2-digit' });
+    const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / DAY);
+    if (days === 0) return 'danas u ' + t;
+    if (days === 1) return 'juče u ' + t;
+    return d.toLocaleDateString('sr-Latn', { day: 'numeric', month: 'numeric' }) + ' u ' + t;
+  }
+  function viewsHtml(m) {
+    const vs = m.views || [];
+    if (!vs.length) return '<div class="views none">još nije otvoren</div>';
+    const all = vs.flatMap((v) => v.stages);
+    const top = best(all);
+    const dl = all.includes('download');
+    const summary = `${vs.length}× otvoren · poslednji put ${when(vs[0].at)} · ${STAGE_TEXT[top]}${dl ? ' · preuzeo' : ''}`;
+    const rows = vs.map((v) => `<li>${when(v.at)} · ${v.dev === 'm' ? 'telefon' : 'računar'}${v.cc && v.cc !== 'XX' ? ' · ' + esc(v.cc) : ''} · ${STAGE_TEXT[best(v.stages)]}${v.stages.includes('download') ? ' · preuzeo' : ''}</li>`).join('');
+    return `<button type="button" class="views${top === 'end' || dl ? ' seen' : ''}" data-act="views">${summary} ▾</button><ul class="vlist" hidden>${rows}</ul>`;
+  }
+
   function itemHtml(m) {
     return `
         <div class="item" data-id="${esc(m.id)}">
@@ -506,6 +535,7 @@
           <div class="t">
             <b>${esc(m.title)}</b>
             <span><i class="badge${m.kind === 'final' ? ' final' : ''}">${m.kind === 'final' ? 'Finalni' : 'Demo'}</i>${m.client ? esc(m.client) + ' · ' : ''}${new Date(m.created).toLocaleDateString('sr-Latn')} · ${fmtDur(m.duration)} · ${fmtSize(m.bytes)} · ${expiryHtml(m)}</span>
+            ${viewsHtml(m)}
           </div>
           <div class="acts">
             <button class="btn btn--ghost btn--sm" data-act="extend" title="Link radi još 7 dana">+7 dana</button>
@@ -522,12 +552,13 @@
     const item = btn.closest('.item');
     const id = item.dataset.id;
     if (btn.dataset.act === 'copy') return copy(linkFor(id), btn);
+    if (btn.dataset.act === 'views') { const ul = item.querySelector('.vlist'); ul.hidden = !ul.hidden; return; }
     if (btn.dataset.act === 'extend') {
       btn.disabled = true; btn.textContent = '…';
       try {
         // Render from the response: the list itself may be cached for up to a minute.
         const m = await api('/api/reviews?id=' + encodeURIComponent(id), { method: 'PATCH' });
-        item.outerHTML = itemHtml(m);
+        item.outerHTML = itemHtml({ ...m, views: viewsCache[id] || [] });
       } catch (err) { alert(err.message); btn.disabled = false; btn.textContent = '+7 dana'; }
       return;
     }

@@ -58,7 +58,7 @@ export function renderReviewPage(meta) {
     W: w, H: h, VERTICAL: h > w ? ' is-vertical' : '',
     VIDEO: esc(meta.video), POSTER: esc(meta.poster || ''), DOWNLOAD_HREF: esc(meta.download || meta.video),
     DOWNLOAD_NAME: esc(meta.fileName || 'video.mp4'), SIZE: fmtSize(meta.bytes || 0),
-    TITLE_JSON: jsonForScript(meta.title), FB_SUBJECT_JSON: jsonForScript(L.subject),
+    TITLE_JSON: jsonForScript(meta.title), ID_JSON: jsonForScript(meta.id || ''), FB_SUBJECT_JSON: jsonForScript(L.subject),
   };
   return TEMPLATE.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
@@ -213,6 +213,27 @@ const TEMPLATE = `<!DOCTYPE html>
   </div>
 </footer>
 
+<script>
+(function () {
+  var id = {{ID_JSON}}, key = 'cba_v_' + id, s = {};
+  try { s = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (e) {}
+  if (!s.sid) s.sid = Math.random().toString(36).slice(2, 12);
+  s.sent = s.sent || {};
+  function send(stage) {
+    if (s.sent[stage]) return;
+    s.sent[stage] = 1;
+    try { sessionStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
+    try { navigator.sendBeacon('/api/view', JSON.stringify({ id: id, sid: s.sid, stage: stage })); } catch (e) {}
+  }
+  send('open');
+  var v = document.getElementById('v');
+  v.addEventListener('play', function () { send('play'); });
+  v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime / v.duration >= 0.5) send('half'); });
+  v.addEventListener('ended', function () { send('end'); });
+  var dl = document.querySelector('.actions a[download]');
+  if (dl) dl.addEventListener('click', function () { send('download'); });
+})();
+</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
