@@ -12,7 +12,7 @@ export const STRINGS = {
   sr: {
     tag: 'Za pregled', tagFinal: 'Finalna verzija', downloadFull: 'Preuzmi u punom kvalitetu', og: 'Privatni link za pregled', length: 'Trajanje', format: 'Format', sent: 'Poslato',
     download: 'Preuzmi', feedback: 'Komentar na', subject: 'Komentar',
-    hint: 'Pauziraj na bilo kom trenutku i klikni „Komentar na“: otvoriće se mejl sa tim vremenom.',
+    hint: 'Pauziraj video na željenom mestu i klikni „Komentar na“ — otvoriće se mejl u kom je to vreme već upisano.',
     private: 'Privatni link. Molim te da ga ne deliš javno.', forClient: (c) => 'Za: ' + c, kicker: 'Pregled videa',
     months: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'],
   },
