@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
+  try { localStorage.setItem('cba-notrack', '1'); } catch (e) {} // keep this browser out of Vercel Analytics
   try { var th = localStorage.getItem('cba-theme'); if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th; } catch (e) {}
 </script>
 <style>

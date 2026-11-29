@@ -539,8 +539,24 @@
   ]
 }
 </script>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  // Vercel Analytics, skipped in the owner's own browsers. Opening /admin marks a
+  // browser as the owner's; so does visiting any page with ?notrack (?track undoes it).
+  (function () {
+    var off = false;
+    try {
+      var q = location.search;
+      if (/[?&]notrack\b/.test(q)) localStorage.setItem('cba-notrack', '1');
+      if (/[?&]track\b/.test(q)) localStorage.removeItem('cba-notrack');
+      off = localStorage.getItem('cba-notrack') === '1';
+    } catch (e) {}
+    if (off) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement('script');
+    s.defer = true; s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
 </head>
 <body>
 

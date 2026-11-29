@@ -234,8 +234,16 @@ const TEMPLATE = `<!DOCTYPE html>
   if (dl) dl.addEventListener('click', function () { send('download'); });
 })();
 </script>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  // Vercel Analytics, skipped in the owner's browsers (flag set by /admin or ?notrack).
+  (function () {
+    try { if (localStorage.getItem('cba-notrack') === '1') return; } catch (e) {}
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement('script');
+    s.defer = true; s.src = '/_vercel/insights/script.js';
+    document.body.appendChild(s);
+  })();
+</script>
 </body>
 </html>
 `;
