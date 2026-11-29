@@ -211,6 +211,9 @@
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
     animation: heroZoom 2.4s var(--ease) both;
   }
+  .hero-loop { animation: none; }
+  .hero-video#heroVideo { transition: opacity 0.9s var(--ease); }
+  .hero.looping #heroVideo { animation: none; opacity: 0; pointer-events: none; }
   @keyframes heroZoom { from { transform: scale(1.12); filter: blur(12px); opacity: 0; } to { transform: none; filter: none; opacity: 1; } }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -473,6 +476,7 @@
     .logo-mark .c, .logo-mark .ph { animation: none !important; }
     .w, [data-reveal="up"] { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
     .hero-video, .avail, .hero-new { animation: none !important; }
+    .hero-video#heroVideo { transition: none; }
     .sb-art .s, .sb-art .a { stroke-dashoffset: 0 !important; transition: none !important; }
     .sb-art .dot, .sb-art text { opacity: 1 !important; }
     .pulse::after, .scroll-cue span::after { animation: none; }
@@ -610,7 +614,8 @@
 
   <!-- HERO -->
   <section class="hero" aria-label="Showreel">
-    <video class="hero-video" id="heroVideo" src="videos/showreel.mp4" poster="videos/showreel.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hero-video hero-loop" id="heroLoop" src="videos/hero-loop.mp4" poster="videos/hero-loop.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hero-video" id="heroVideo" src="videos/intro.mp4" poster="videos/intro.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="avail"><span class="pulse"></span><span data-i18n="availability">Available for video and web projects</span></div>
     <div class="hero-copy">
       <p class="hero-kicker" data-i18n="heroKicker" data-reveal="words">Motion design · Editing · Websites</p>
@@ -1167,6 +1172,23 @@ if (location.hash) history.replaceState(null, '', location.pathname + location.s
 
 /* ---------------- lightbox ---------------- */
 const lb = $('#lightbox'), lbVideo = $('#lbVideo');
+/* hero: intro plays once, then crossfades into the looping clip */
+const heroSec = $('.hero');
+const heroCurrent = () => heroSec.classList.contains('looping') ? $('#heroLoop') : $('#heroVideo');
+function heroToLoop() {
+  if (heroSec.classList.contains('looping')) return;
+  const loop = $('#heroLoop');
+  loop.currentTime = 0;
+  const p = loop.play(); if (p && p.catch) p.catch(() => {});
+  heroSec.classList.add('looping');
+  $('#heroVideo').pause();
+}
+$('#heroVideo').addEventListener('ended', heroToLoop);
+$('#heroVideo').addEventListener('timeupdate', (e) => {
+  const v = e.currentTarget;
+  if (v.duration && v.duration - v.currentTime < 0.35) heroToLoop();
+});
+
 let lastFocus = null;
 function openLightbox(src) {
   lastFocus = document.activeElement;
@@ -1174,7 +1196,7 @@ function openLightbox(src) {
   lb.classList.add('open');
   lb.setAttribute('aria-hidden', 'false');
   document.body.classList.add('no-scroll');
-  $('#heroVideo').pause();
+  heroCurrent().pause();
   const p = lbVideo.play(); if (p && p.catch) p.catch(() => {});
   $('#lbClose').focus();
 }
@@ -1185,7 +1207,7 @@ function closeLightbox() {
   lbVideo.removeAttribute('src');
   lbVideo.load();
   if (!document.body.classList.contains('menu-open')) document.body.classList.remove('no-scroll');
-  if (!reduceMotion) $('#heroVideo').play().catch(() => {});
+  if (!reduceMotion) heroCurrent().play().catch(() => {});
   if (lastFocus) lastFocus.focus();
 }
 lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
@@ -1305,7 +1327,7 @@ $('.hero-new').addEventListener('click', (e) => openLightbox(e.currentTarget.dat
 
 /* ---------------- boot ---------------- */
 $('#yearLine').textContent = '© ' + new Date().getFullYear() + ' creativesbyandrej';
-if (reduceMotion) { const hv = $('#heroVideo'); hv.removeAttribute('autoplay'); hv.pause(); }
+if (reduceMotion) { const hv = $('#heroVideo'); hv.removeAttribute('autoplay'); hv.pause(); heroSec.classList.add('looping'); }
 syncThemeIcon();
 applyLang(true);
 fitFootWord();
