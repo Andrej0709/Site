@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process | Creatives by Andrej</title>
+<meta name="description" content="How a 3D product film gets made, from storyboard to the final frame: the AirPods Pro 3 and MacBook Pro films, scene by scene.">
+<meta name="theme-color" content="#0c0c0c">
+<meta property="og:title" content="Process | Creatives by Andrej">
+<meta property="og:description" content="How a 3D product film gets made, from storyboard to the final frame.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.creativesbyandrej.design/process">
+<link rel="canonical" href="https://www.creativesbyandrej.design/process">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Same saved theme and language as the home page, applied before first paint.
+  (function () {
+    try {
+      var th = localStorage.getItem('cba-theme');
+      if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
+      var lg = localStorage.getItem('cba-lang');
+      if (lg === 'sr' || lg === 'en') document.documentElement.lang = lg;
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #0c0c0c; --panel: #161616; --panel-2: #1e1e1e; --panel-3: #2a2a2a;
+    --line: rgba(255, 255, 255, 0.08); --text: #f5f5f5; --muted: rgba(245, 245, 245, 0.64); --dim: rgba(245, 245, 245, 0.36);
+    --accent: #7cc7ff; --btn: #ffffff; --btn-text: #0c0c0c;
+    --r-xl: 22px; --r-lg: 16px; --r-md: 12px; --gutter: 12px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #ebebea; --panel: #ffffff; --panel-2: #f3f3f2; --panel-3: #e4e4e3;
+    --line: rgba(0, 0, 0, 0.08); --text: #0f0f0f; --muted: rgba(15, 15, 15, 0.64); --dim: rgba(15, 15, 15, 0.4);
+    --accent: #0a7fd0; --btn: #0f0f0f; --btn-text: #ffffff;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background-color 0.5s var(--ease), color 0.5s var(--ease); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  img, video { display: block; max-width: 100%; }
+  h1, h2, h3, p, ol { margin: 0; }
+  ::selection { background: var(--accent); color: #0c0c0c; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  section[id] { scroll-margin-top: 84px; }
+
+  .wrap { padding: 0 var(--gutter); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 40px); }
+  .panel { background: var(--panel); border-radius: var(--r-xl); transition: background-color 0.5s var(--ease); }
+  .sec { margin-top: clamp(80px, 12vh, 150px); }
+  .h-xl { font-size: clamp(38px, 5.4vw, 78px); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+  .h-lg { font-size: clamp(32px, 3.8vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+  .h-md { font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
+  .lede { color: var(--muted); font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; text-wrap: pretty; }
+  .kicker { font-size: 13px; font-weight: 600; color: var(--dim); letter-spacing: -0.005em; }
+
+  .btn { display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 8px 0 20px; border-radius: 999px; background: var(--btn); color: var(--btn-text); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; transition: transform 0.3s var(--ease); }
+  .btn:active { transform: scale(0.97); }
+  .btn .arr { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--btn-text); color: var(--btn); transition: transform 0.4s var(--ease); }
+  .btn:hover .arr { transform: rotate(-45deg); }
+
+  /* header: logo back to home + the same floating dock */
+  .top { position: absolute; top: 0; left: 0; right: 0; z-index: 40; height: 84px; display: flex; align-items: center; padding: 0 clamp(16px, 2.2vw, 28px); }
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .logo-mark { display: block; width: 40px; height: 40px; flex: none; overflow: visible; color: var(--text); }
+  .logo-mark .c { fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; }
+  .logo-mark .ph path { stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+  .logo-mark .ph rect { fill: var(--accent); }
+  .logo-word { font-size: 16px; font-weight: 700; letter-spacing: -0.03em; }
+  .dock { position: fixed; z-index: 100; top: 20px; right: clamp(16px, 2.2vw, 28px); display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--panel-2) 82%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--line), 0 12px 32px -14px rgba(0, 0, 0, 0.55); }
+  .dock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 34px; min-width: 34px; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted); white-space: nowrap; transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease); }
+  .dock-btn:hover { color: var(--text); background: var(--line); }
+  .dock-btn:active { transform: scale(0.95); }
+  .dock-icon { width: 34px; padding: 0; }
+  .dock-sep { width: 1px; height: 16px; margin: 0 4px; background: var(--line); }
+  .dock-cta, .dock-cta:hover { background: var(--btn); color: var(--btn-text); }
+  .dock-cta { gap: 6px; padding: 0 12px 0 14px; }
+
+  /* hero */
+  .p-hero { padding-top: clamp(130px, 18vh, 190px); display: grid; gap: 22px; }
+  .p-hero .lede { max-width: 56ch; }
+  .back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color 0.3s var(--ease); width: fit-content; }
+  .back:hover { color: var(--text); }
+  .back svg { transition: transform 0.4s var(--ease); }
+  .back:hover svg { transform: translateX(-3px); }
+
+  /* five steps */
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+  .steps li { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+  .steps .n { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .steps h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .steps p { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
+  /* one film */
+  .case-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: clamp(24px, 3vw, 36px); }
+  .case-head .lede { max-width: 48ch; margin-top: 12px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .facts span { display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 999px; background: var(--panel); font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .film { position: relative; border-radius: var(--r-xl); overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+  .film video { width: 100%; height: 100%; object-fit: cover; }
+  .sub { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: clamp(44px, 6vw, 72px) 0 18px; }
+  .sub h3 { font-size: clamp(20px, 1.8vw, 24px); font-weight: 700; letter-spacing: -0.025em; }
+  .sub p { font-size: 14px; color: var(--dim); font-weight: 600; }
+
+  .board { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gutter); }
+  .board li { display: flex; flex-direction: column; gap: 12px; }
+  .board img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); background: var(--panel-2); }
+  .board .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
+  .board h4 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .board h4 i { font-style: normal; color: var(--dim); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .board time { font-size: 13px; font-weight: 600; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board p { font-size: 14.5px; line-height: 1.55; color: var(--muted); padding: 0 4px; margin-top: -6px; }
+
+  /* raw render vs final: drag the line */
+  .cmp { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-xl); overflow: hidden; background: var(--panel-2); --x: 50%; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .cmp .raw { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .cmp .line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 12px rgba(0, 0, 0, 0.35); pointer-events: none; }
+  .cmp .knob { position: absolute; top: 50%; left: var(--x); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; color: #0c0c0c; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); pointer-events: none; }
+  .cmp .tag { position: absolute; bottom: 16px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(12, 12, 12, 0.72); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; }
+  .cmp .tag.l { left: 16px; } .cmp .tag.r { right: 16px; }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .cmp:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cmp-note { margin-top: 14px; font-size: 14.5px; color: var(--muted); max-width: 70ch; }
+
+  .divider { height: 1px; background: var(--line); margin: clamp(80px, 12vh, 140px) 0 0; }
+
+  .cta { margin-top: clamp(80px, 12vh, 150px); padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .cta .lede { max-width: 46ch; margin-top: 12px; }
+  .foot { padding: 28px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--dim); }
+  .foot a:hover { color: var(--text); }
+
+  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .steps, .board { grid-template-columns: 1fr; }
+    .logo-word, .hide-sm { display: none; }
+    .cmp .knob { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<script>
+  // Vercel Analytics, skipped locally and for my own visits (same rule as the home page).
+  (function () {
+    var off = false;
+    try { off = localStorage.getItem('cba-notrack') === '1'; } catch (e) {}
+    if (off || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement('script');
+    s.defer = true; s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Creatives by Andrej — home">
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="c" d="M44 44A17 17 0 1 1 44 20"/><g class="ph"><path d="M54 17V52"/><rect x="49" y="8" width="10" height="11" rx="3"/></g></svg>
+    <span class="logo-word">Creatives by Andrej</span>
+  </a>
+</header>
+
+<div class="dock" role="toolbar" aria-label="Site controls">
+  <button class="dock-btn dock-icon" id="themeBtn" type="button" data-i18n-aria="themeLabel" aria-label="Toggle theme">
+    <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.6 9.6 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg>
+  </button>
+  <button class="dock-btn" id="langBtn" type="button" data-i18n-aria="langLabel" aria-label="Switch language">SR</button>
+  <span class="dock-sep hide-sm" aria-hidden="true"></span>
+  <a class="dock-btn dock-cta hide-sm" href="/#contact"><span data-i18n="contactBtn">Let's talk</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+</div>
+
+<main class="container">
+  <section class="p-hero">
+    <a class="back" href="/#work"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7H2M6 3L2 7l4 4"/></svg><span data-i18n="back">Back to all work</span></a>
+    <p class="kicker" data-i18n="kicker">Process</p>
+    <h1 class="h-xl" data-i18n="title">From a blank page to the final frame.</h1>
+    <p class="lede" data-i18n="lede"></p>
+  </section>
+
+  <section class="sec" aria-labelledby="stepsTitle">
+    <h2 class="h-md" id="stepsTitle" data-i18n="stepsTitle" style="margin-bottom:20px">Five steps, every film</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <div id="cases"></div>
+
+  <section class="panel cta">
+    <div>
+      <h2 class="h-lg" data-i18n="ctaTitle">Want a film like this?</h2>
+      <p class="lede" data-i18n="ctaLede"></p>
+    </div>
+    <a class="btn" href="/#contact"><span data-i18n="ctaBtn">Start a project</span><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a>
+  </section>
+
+  <footer class="foot">
+    <span id="yearLine">© 2026 creativesbyandrej</span>
+    <a href="/" data-i18n="home">creativesbyandrej.design</a>
+  </footer>
+</main>
+
+<script>
+const I18N = {
+  en: {
+    themeLabel: "Toggle theme", langLabel: "Switch language", contactBtn: "Let's talk",
+    back: "Back to all work", kicker: "Process", title: "From a blank page to the final frame.",
+    lede: "This is how my 3D product films get made. Below are two of them, AirPods Pro 3 and MacBook Pro, with the storyboard scene by scene and the raw render next to the finished frame.",
+    stepsTitle: "Five steps, every film",
+    steps: [
+      ["Brief and reference", "We agree on the format, the length and the feeling. If there is a reference, I study it frame by frame: where the cuts land, how the camera moves, how the type comes in."],
+      ["Storyboard", "Every scene is planned before anything is rendered, with its timing and the move into the next one. You approve it, so nothing comes as a surprise later."],
+      ["3D and animation", "The product is lit and animated in Blender. Each shot is rendered on a transparent background, so it can be placed and graded freely."],
+      ["Compositing and type", "Backgrounds, glass effects, screens and type go on top of the renders, and every word is timed to the music."],
+      ["Sound and delivery", "Music and sound effects are mixed under the picture, then the film is exported in every format you need, up to 4K."]
+    ],
+    storyboard: "Storyboard", scenes: (n) => `${n} scenes`, watch: "The film",
+    cmpTitle: "Raw render vs. final", cmpHint: "Drag the line",
+    cmpRaw: "Blender render", cmpFinal: "Final frame", cmpLabel: "Compare the raw render with the final frame",
+    ctaTitle: "Want a film like this?", ctaLede: "Tell me about your product, the format and the deadline. I answer within a day.", ctaBtn: "Start a project",
+    home: "creativesbyandrej.design"
+  },
+  sr: {
+    themeLabel: "Promeni temu", langLabel: "Promeni jezik", contactBtn: "Piši mi",
+    back: "Nazad na sve radove", kicker: "Proces", title: "Od prazne strane do poslednjeg kadra.",
+    lede: "Ovako nastaju moji 3D filmovi za proizvode. Ispod su dva, AirPods Pro 3 i MacBook Pro, sa storyboardom scenu po scenu i sirovim renderom pored gotovog kadra.",
+    stepsTitle: "Pet koraka, svaki put",
+    steps: [
+      ["Brif i referenca", "Dogovorimo format, trajanje i osećaj. Ako postoji referenca, prolazim je kadar po kadar: gde padaju rezovi, kako se kreće kamera, kako ulazi tekst."],
+      ["Storyboard", "Svaka scena je isplanirana pre nego što se išta renderuje, sa trajanjem i prelazom u sledeću. Ti je odobriš, pa kasnije nema iznenađenja."],
+      ["3D i animacija", "Proizvod osvetlim i animiram u Blenderu. Svaki kadar renderujem na providnoj pozadini, da bi mogao slobodno da se uklopi i koloriše."],
+      ["Kompozicija i tekst", "Pozadine, stakleni efekti, ekrani i tekst idu preko rendera, a svaka reč je tempirana uz muziku."],
+      ["Zvuk i isporuka", "Muziku i zvučne efekte miksujem ispod slike, a film izvezem u svim formatima koji ti trebaju, do 4K."]
+    ],
+    storyboard: "Storyboard", scenes: (n) => `${n} scena`, watch: "Film",
+    cmpTitle: "Sirov render i gotov kadar", cmpHint: "Prevuci liniju",
+    cmpRaw: "Render iz Blendera", cmpFinal: "Gotov kadar", cmpLabel: "Uporedi sirov render sa gotovim kadrom",
+    ctaTitle: "Hoćeš ovakav film?", ctaLede: "Napiši mi nešto o proizvodu, formatu i roku. Odgovaram u roku od 24 sata.", ctaBtn: "Započni projekat",
+    home: "creativesbyandrej.design"
+  }
+};
+
+// Storyboard frames live in /videos/process/<id>/sbNN.jpg, the raw/final pair in raw.jpg and final.jpg.
+const CASES = [
+  {
+    id: 'airpods', video: '/videos/airpods-ad.mp4', poster: '/videos/previews/airpods.jpg',
+    en: { title: 'AirPods Pro 3', lede: 'One continuous take on white, with no cuts. Glass rings carry the story from feature to feature.', facts: ['0:28', '4K · 60 fps', 'One take', 'Blender'],
+      cmpNote: 'Left of the line is the earbud pair straight out of Blender, on a transparent background. Right of it is the same frame in the film, with the glass rings and type added.' },
+    sr: { title: 'AirPods Pro 3', lede: 'Jedan kadar bez reza, na belom. Stakleni prstenovi vode priču od jedne funkcije do druge.', facts: ['0:28', '4K · 60 fps', 'Jedan kadar', 'Blender'],
+      cmpNote: 'Levo od linije su slušalice direktno iz Blendera, na providnoj pozadini. Desno je isti kadar u filmu, sa staklenim prstenovima i tekstom.' },
+    scenes: [
+      ['0–2.2 s', ['AirPods Pro 3', 'The name builds word by word on white while two glass waves pass through the letters.'], ['AirPods Pro 3', 'Ime se slaže reč po reč na belom, a kroz slova prođu dva staklena talasa.']],
+      ['2.2–4 s', ['Arrival', 'The case and each earbud fly in separately, and the lid opens as the case lands.'], ['Dolazak', 'Kutija i obe slušalice ulaze odvojeno, a poklopac se otvori kad kutija stigne.']],
+      ['4–6.6 s', ['Macro', 'The camera glides over the ear tip and the speaker mesh in one move.'], ['Makro', 'Kamera u jednom pokretu klizi preko jastučića i mrežice zvučnika.']],
+      ['6.6–11.6 s', ['Noise cancellation', 'A glass ring spikes on every beat, then goes quiet, with the line in its centre.'], ['Poništavanje buke', 'Stakleni prsten treperi na svaki udar, pa se smiri, a tekst je u njegovom centru.']],
+      ['11.6–14.2 s', ['Spatial audio', 'Both earbuds float while glass rings grow out of them on the beat.'], ['Prostorni zvuk', 'Obe slušalice lebde, a iz njih na svaki udar rastu stakleni krugovi.']],
+      ['14.2–17 s', ['Live Translation', '"Bonjour" passes behind the earbud and comes out as "Hello".'], ['Live Translation', '„Bonjour“ prođe iza slušalice i izađe kao „Hello“.']],
+      ['17–19.5 s', ['Heart rate', 'The sensor sends out ripples in rhythm, with the type on the left.'], ['Puls', 'Senzor šalje talase u ritmu, a tekst stoji levo.']],
+      ['19.5–22.3 s', ['Return', 'The earbuds glide back into the case and the lid closes.'], ['Povratak', 'Slušalice klize nazad u kutiju i poklopac se zatvori.']],
+      ['22.3–25 s', ['8 hours', 'The closed case sits in front of a green glass bolt.'], ['8 sati', 'Zatvorena kutija stoji ispred zelene staklene munje.']],
+      ['25–28.4 s', ['End', 'The case leaves the frame and the Apple logo is left on white.'], ['Kraj', 'Kutija izađe iz kadra i na belom ostane Apple logo.']]
+    ]
+  },
+  {
+    id: 'macbook', video: '/videos/macbook-ad.mp4', poster: '/videos/previews/macbook.jpg',
+    en: { title: 'MacBook Pro', lede: 'Fast cuts on the beat of the music, silver hardware and bright screens.', facts: ['0:54', '1080p · 60 fps', 'Cut to music', 'Blender'],
+      cmpNote: 'Left of the line are the two laptops straight out of Blender, on a transparent background. Right of it is the same frame in the film, on its blue gradient.' },
+    sr: { title: 'MacBook Pro', lede: 'Brzi rezovi u ritmu muzike, srebrni laptopovi i živi ekrani.', facts: ['0:54', '1080p · 60 fps', 'Rezovi u ritmu', 'Blender'],
+      cmpNote: 'Levo od linije su dva laptopa direktno iz Blendera, na providnoj pozadini. Desno je isti kadar u filmu, na plavom gradijentu.' },
+    scenes: [
+      ['0–1.1 s', ['MacBook Pro', 'The name on white, growing slowly from the first frame.'], ['MacBook Pro', 'Ime na belom, koje polako raste od prvog kadra.']],
+      ['1.1–3.5 s', ['Power unfolds', 'The words come in one by one while a blue gradient rises behind them.'], ['Power unfolds', 'Reči ulaze jedna po jedna, a iza njih se diže plavi gradijent.']],
+      ['3.5–6.6 s', ['Wings', 'Two MacBooks, one on top of the other, open in opposite directions.'], ['Krila', 'Dva MacBooka, jedan na drugom, otvaraju se na suprotne strane.']],
+      ['6.6–9.6 s', ['M5', '"Supercharged by" hands over to the chip, which flies back into the distance.'], ['M5', 'Posle „Supercharged by“ dolazi čip, koji odleti unazad.']],
+      ['9.6–13.1 s', ['9.2× faster', 'The camera orbits a laptop rendering a 3D scene on its screen.'], ['9,2× brže', 'Kamera kruži oko laptopa koji na ekranu renderuje 3D scenu.']],
+      ['13.1–22.5 s', ['Apple Intelligence', '"Optimized for AI", then a brief writes itself on the screen.'], ['Apple Intelligence', 'Prvo „Optimized for AI“, pa se na ekranu sam ispisuje tekst.']],
+      ['22.5–28.1 s', ['Two finishes', 'Silver and Space Black, side by side.'], ['Dve boje', 'Srebrni i Space Black, jedan pored drugog.']],
+      ['28.1–32.7 s', ['Liquid Retina XDR', '"Up to 1600 nits" and a wide look at the display.'], ['Liquid Retina XDR', '„Up to 1600 nits“ i širok kadar ekrana.']],
+      ['32.7–36.3 s', ['Battery', '"Up to 24 hours battery life", then the laptop slides in.'], ['Baterija', '„Up to 24 hours battery life“, pa uklizi laptop.']],
+      ['36.3–40.3 s', ['Camera', '"12MP Center Stage camera", then the camera moves in on the notch.'], ['Kamera', '„12MP Center Stage camera“, pa kamera priđe zarezu na ekranu.']],
+      ['40.3–45.8 s', ['Ports', 'Thunderbolt 4, HDMI and SDXC, then MagSafe snaps in on the beat.'], ['Portovi', 'Thunderbolt 4, HDMI i SDXC, pa MagSafe klikne na udar.']],
+      ['45.8–48 s', ['Touch ID', 'A dark close-up of the key as its ring lights up.'], ['Touch ID', 'Taman krupni kadar tastera dok mu se prsten upali.']],
+      ['48–53.6 s', ['End', 'The title and the opening move come back, then the Apple logo.'], ['Kraj', 'Vraćaju se naslov i početni pokret, pa Apple logo.']]
+    ]
+  }
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let lang = document.documentElement.lang === 'sr' ? 'sr' : 'en';
+const t = (k) => I18N[lang][k];
+
+function renderSteps() {
+  $('#steps').innerHTML = t('steps').map(([h, p], i) =>
+    `<li class="panel"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+}
+
+function renderCases() {
+  $('#cases').innerHTML = CASES.map((c) => {
+    const L = c[lang];
+    const k = lang === 'sr' ? 2 : 1;
+    const time = (s) => lang === 'sr' ? s.replace(/(\d)\.(\d)/g, '$1,$2') : s;
+    return `<div class="divider"></div>
+    <section class="sec" id="${c.id}" aria-labelledby="${c.id}-t" style="margin-top:clamp(56px,8vh,96px)">
+      <div class="case-head">
+        <div><h2 class="h-lg" id="${c.id}-t">${esc(L.title)}</h2><p class="lede">${esc(L.lede)}</p></div>
+        <div class="facts">${L.facts.map((f) => `<span>${esc(f)}</span>`).join('')}</div>
+      </div>
+      <div class="film"><video controls playsinline preload="none" poster="${c.poster}" src="${c.video}" aria-label="${esc(L.title)}"></video></div>
+
+      <div class="sub"><h3>${esc(t('storyboard'))}</h3><p>${esc(t('scenes')(c.scenes.length))}</p></div>
+      <ol class="board">${c.scenes.map((s, i) => `<li>
+        <img src="/videos/process/${c.id}/sb${String(i + 1).padStart(2, '0')}.jpg" alt="${esc(s[k][0])}" loading="lazy" decoding="async" width="1280" height="720">
+        <div class="row"><h4><i>${String(i + 1).padStart(2, '0')}</i>${esc(s[k][0])}</h4><time>${esc(time(s[0]))}</time></div>
+        <p>${esc(s[k][1])}</p></li>`).join('')}</ol>
+
+      <div class="sub"><h3>${esc(t('cmpTitle'))}</h3><p>${esc(t('cmpHint'))}</p></div>
+      <div class="cmp">
+        <img src="/videos/process/${c.id}/final.jpg" alt="" loading="lazy" width="1280" height="720">
+        <img class="raw" src="/videos/process/${c.id}/raw.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="tag l">${esc(t('cmpRaw'))}</span><span class="tag r">${esc(t('cmpFinal'))}</span>
+        <span class="line"></span>
+        <span class="knob" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1L1 6l5 5M14 1l5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="50" step="0.1" aria-label="${esc(t('cmpLabel'))}">
+      </div>
+      <p class="cmp-note">${esc(L.cmpNote)}</p>
+    </section>`;
+  }).join('');
+  document.querySelectorAll('.cmp').forEach((box) => {
+    const r = $('input', box);
+    const set = () => box.style.setProperty('--x', r.value + '%');
+    r.addEventListener('input', set); set();
+  });
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((n) => { const v = t(n.dataset.i18n); if (typeof v === 'string') n.textContent = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach((n) => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
+  $('#langBtn').textContent = lang === 'en' ? 'SR' : 'EN';
+  renderSteps(); renderCases();
+}
+
+function applyTheme() {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  $('#themeBtn .sun').style.display = dark ? '' : 'none';
+  $('#themeBtn .moon').style.display = dark ? 'none' : '';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0c0c0c' : '#ebebea';
+}
+
+$('#langBtn').addEventListener('click', () => {
+  lang = lang === 'en' ? 'sr' : 'en';
+  try { localStorage.setItem('cba-lang', lang); } catch (e) {}
+  applyLang();
+});
+$('#themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('cba-theme', next); } catch (e) {}
+  applyTheme();
+});
+$('#yearLine').textContent = `© ${new Date().getFullYear()} creativesbyandrej`;
+applyLang(); applyTheme();
+</script>
+</body>
+</html>

@@ -10,11 +10,11 @@
       "destination": "/api/review?id=:id"
     },
     {
-      "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)",
+      "source": "/:id((?!(?:admin|api|videos|sites|process|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)",
       "destination": "/api/review?id=:id"
     },
     {
-      "source": "/:id((?!(?:admin|api|videos|sites|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)/",
+      "source": "/:id((?!(?:admin|api|videos|sites|process|r|index|robots|sitemap|favicon)$)[a-z0-9-]+)/",
       "destination": "/api/review?id=:id"
     }
   ],

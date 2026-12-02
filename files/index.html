@@ -369,6 +369,17 @@
   /* ---------- process: four storyboard frames, line art draws in when revealed ---------- */
   .split-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(28px, 4vw, 48px); }
   .split-head .lede { max-width: 44ch; }
+  /* Link from "How I work" to the /process page */
+  .process-link { margin-top: var(--gutter); display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); padding: clamp(14px, 1.6vw, 20px); padding-right: clamp(20px, 2.4vw, 32px); }
+  .pl-thumbs { display: flex; flex: none; }
+  .pl-thumbs img { width: clamp(96px, 11vw, 150px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); transition: transform 0.6s var(--ease); }
+  .pl-thumbs img + img { margin-left: -28px; transform: rotate(4deg) translateY(4px); box-shadow: -8px 0 20px -10px rgba(0, 0, 0, 0.5); }
+  .process-link:hover .pl-thumbs img:first-child { transform: rotate(-3deg); }
+  .process-link:hover .pl-thumbs img + img { transform: rotate(7deg) translate(8px, 4px); }
+  .pl-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+  .pl-go { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--btn); color: var(--btn-text); transition: transform 0.4s var(--ease); }
+  .process-link:hover .pl-go { transform: translateX(4px); }
+  @media (max-width: 640px) { .pl-thumbs img + img { display: none; } .pl-go { display: none; } }
   .story { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   .sb { display: flex; flex-direction: column; padding: var(--gutter); border-radius: var(--r-xl); background: var(--panel); transition: background-color 0.5s var(--ease); }
   .sb-art { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: var(--r-lg); background: var(--panel-2); color: var(--dim); overflow: hidden; transition: background-color 0.5s var(--ease); }
@@ -701,6 +712,11 @@
     </div>
     <div class="wrap">
       <ol class="story" id="story" role="list"></ol>
+      <a class="process-link panel" href="/process" data-reveal="up">
+        <span class="pl-thumbs" aria-hidden="true"><img src="/videos/process/airpods/sb02.jpg" alt="" loading="lazy" width="1280" height="720"><img src="/videos/process/macbook/sb03.jpg" alt="" loading="lazy" width="1280" height="720"></span>
+        <span class="pl-text"><span class="kicker" data-i18n="processLinkKicker">Storyboard, 3D, final frame</span><span class="h-md" data-i18n="processLink">Have a look at my whole work process</span></span>
+        <span class="pl-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -790,6 +806,7 @@ const COPY = {
     webLede: "From the first sketch to launch — a single landing page or a full product with sign-up, payments and more than one language.",
     visitSite: "Visit site",
     processTitle: "How I work",
+    processLink: "Have a look at my whole work process", processLinkKicker: "Storyboard, 3D, final frame",
     processLede: "Simple, few surprises, everything agreed in writing before I open a timeline or a code editor.",
     faqTitle: "Questions, answered",
     faqLede: "Something else on your mind? Write to me — I answer within a day.",
@@ -850,6 +867,7 @@ const COPY = {
     webLede: "Od prve skice do lansiranja — bilo da je u pitanju jedna landing stranica ili kompletna platforma sa registracijom, online plaćanjem i više jezika.",
     visitSite: "Poseti sajt",
     processTitle: "Kako radim",
+    processLink: "Pogledaj ceo moj proces rada", processLinkKicker: "Storyboard, 3D, gotov kadar",
     processLede: "Jednostavno i bez iznenađenja. Sve dogovorimo pismeno pre nego što otvorim projekat u After Effectsu ili napišem prvu liniju koda.",
     faqTitle: "Česta pitanja",
     faqLede: "Imaš neko drugo pitanje? Piši mi — odgovaram u roku od 24 sata.",
