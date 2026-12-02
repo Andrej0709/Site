@@ -238,7 +238,9 @@
   }
   .hero-kicker { font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: rgba(255,255,255,0.72); letter-spacing: -0.02em; }
   .hero h1 > span { display: block; }
-  /* "New" pill above the headline: the latest piece, playing in a small round thumbnail */
+  /* "New" pills above the headline: the latest film (plays in a small round thumbnail) and the /process page */
+  .hero-news { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-self: flex-start; max-width: 100%; }
+  .hero-news .hero-new { margin-top: 0; }
   .hero-new {
     align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
     height: 46px; padding: 5px; margin-top: 10px; border-radius: 999px;
@@ -249,7 +251,8 @@
   }
   .hero-new:hover { background: rgba(30, 30, 30, 0.65); }
   .hn-thumb { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; background: #111; }
-  .hn-thumb video { width: 100%; height: 100%; object-fit: cover; }
+  .hn-thumb video, .hn-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .hn-thumb img { transform: scale(2.2); }
   .hn-tag { flex: none; padding: 3px 8px; border-radius: 999px; background: #7cc7ff; color: #0c0c0c; font-size: 11.5px; font-weight: 700; }
   .hn-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; }
   .hn-go {
@@ -634,12 +637,20 @@
         <span data-i18n="heroB" data-reveal="words" data-offset="4">move people,</span>
         <span data-i18n="heroC" data-reveal="words" data-offset="6">sites that work.</span>
       </h1>
+      <div class="hero-news">
       <button class="hero-new" type="button" data-video="videos/macbook-ad.mp4">
         <span class="hn-thumb"><video src="videos/previews/macbook-ad.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></span>
         <span class="hn-tag" data-i18n="newTag">New</span>
         <span class="hn-title" data-i18n="latestTitle">MacBook Pro — 3D Product Film</span>
         <span class="hn-go"><span data-i18n="watchLabel">Watch</span><svg width="10" height="11" viewBox="0 0 12 13" fill="currentColor" aria-hidden="true"><path d="M1 1.2v10.6a.7.7 0 0 0 1.05.6l9-5.3a.7.7 0 0 0 0-1.2l-9-5.3A.7.7 0 0 0 1 1.2z"/></svg></span>
       </button>
+      <a class="hero-new" href="/process">
+        <span class="hn-thumb"><img src="/videos/process/airpods/sb02.jpg" alt="" width="1280" height="720"></span>
+        <span class="hn-tag" data-i18n="newTag">New</span>
+        <span class="hn-title" data-i18n="newTitle">Storyboards and my whole process</span>
+        <span class="hn-go"><span data-i18n="newGo">Take a look</span><svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+      </a>
+      </div>
     </div>
   </section>
   <div class="scroll-cue" aria-hidden="true"><span></span></div>
@@ -788,7 +799,7 @@
 <script>
 const COPY = {
   en: {
-    themeLabel: "Toggle theme", langLabel: "Switch language", menuLabel: "Menu", closeLabel: "Close", contactBtn: "Let's talk", newTag: "New", latestTitle: "MacBook Pro — 3D Product Film", watchLabel: "Watch",
+    themeLabel: "Toggle theme", langLabel: "Switch language", menuLabel: "Menu", closeLabel: "Close", contactBtn: "Let's talk", newTag: "New", latestTitle: "MacBook Pro — 3D Product Film", watchLabel: "Watch", newTitle: "Storyboards and my whole process", newGo: "Take a look",
     navWork: "Work", navWeb: "Websites", navAbout: "About", navProcess: "Process", navFaq: "FAQ", navContact: "Contact",
     menuFoot: "Get in touch",
     availability: "Available for video and web projects",
@@ -849,7 +860,7 @@ const COPY = {
     ]
   },
   sr: {
-    themeLabel: "Promeni temu", langLabel: "Promeni jezik", menuLabel: "Meni", closeLabel: "Zatvori", contactBtn: "Piši mi", newTag: "Novo", latestTitle: "MacBook Pro — 3D reklama proizvoda", watchLabel: "Pogledaj",
+    themeLabel: "Promeni temu", langLabel: "Promeni jezik", menuLabel: "Meni", closeLabel: "Zatvori", contactBtn: "Piši mi", newTag: "Novo", latestTitle: "MacBook Pro — 3D reklama proizvoda", watchLabel: "Pogledaj", newTitle: "Storyboardi i ceo moj proces rada", newGo: "Pogledaj",
     navWork: "Radovi", navWeb: "Sajtovi", navAbout: "O meni", navProcess: "Proces", navFaq: "Pitanja", navContact: "Kontakt",
     menuFoot: "Javi se",
     availability: "Primam nove video i web projekte",
@@ -1327,7 +1338,8 @@ for (const logo of $$('.logo.is-revealing')) {
   setTimeout(done, 2200);
 }
 
-$('.hero-new').addEventListener('click', (e) => openLightbox(e.currentTarget.dataset.video));
+
+$('.hero-new[data-video]').addEventListener('click', (e) => openLightbox(e.currentTarget.dataset.video));
 
 /* ---------------- boot ---------------- */
 $('#yearLine').textContent = '© ' + new Date().getFullYear() + ' creativesbyandrej';
