@@ -283,8 +283,8 @@
   /* ---------- work ---------- */
   .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
   .work-head { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 2.6vw, 36px); min-height: 100%; }
-  /* With an even number of videos the panel runs down the left so the cards form a clean 2-wide block. */
-  .work-grid[data-even] .work-head { grid-row: span 2; }
+  /* When the panel plus the cards only fill the 3 columns with the panel two rows tall (4, 7, 10 videos), it runs down the left; that also keeps the first row at card height. */
+  .work-grid[data-tall] .work-head { grid-row: span 2; }
   .work-head .top-part { display: flex; flex-direction: column; gap: 16px; }
   .work-head .bottom-part { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
   .count { font-size: 13px; font-weight: 600; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; line-height: 1.3; }
@@ -484,7 +484,7 @@
   /* ---------- responsive ---------- */
   @media (max-width: 960px) {
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .work-head, .work-grid[data-even] .work-head { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
+    .work-head, .work-grid[data-tall] .work-head { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
     .web { grid-template-columns: 1fr; }
     .web-shot { order: -1; }
     .shot-view { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
@@ -623,10 +623,10 @@
         <span data-i18n="heroB" data-reveal="words" data-offset="4">move people,</span>
         <span data-i18n="heroC" data-reveal="words" data-offset="6">sites that work.</span>
       </h1>
-      <button class="hero-new" type="button" data-video="videos/apple-music.mp4">
-        <span class="hn-thumb"><video src="videos/previews/apple-music.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></span>
+      <button class="hero-new" type="button" data-video="videos/macbook-ad.mp4">
+        <span class="hn-thumb"><video src="videos/previews/macbook-ad.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></span>
         <span class="hn-tag" data-i18n="newTag">New</span>
-        <span class="hn-title" data-i18n="latestTitle">Apple Music — App Promo Concept</span>
+        <span class="hn-title" data-i18n="latestTitle">MacBook Pro — 3D Product Film</span>
         <span class="hn-go"><span data-i18n="watchLabel">Watch</span><svg width="10" height="11" viewBox="0 0 12 13" fill="currentColor" aria-hidden="true"><path d="M1 1.2v10.6a.7.7 0 0 0 1.05.6l9-5.3a.7.7 0 0 0 0-1.2l-9-5.3A.7.7 0 0 0 1 1.2z"/></svg></span>
       </button>
     </div>
@@ -772,7 +772,7 @@
 <script>
 const COPY = {
   en: {
-    themeLabel: "Toggle theme", langLabel: "Switch language", menuLabel: "Menu", closeLabel: "Close", contactBtn: "Let's talk", newTag: "New", latestTitle: "Apple Music — App Promo Concept", watchLabel: "Watch",
+    themeLabel: "Toggle theme", langLabel: "Switch language", menuLabel: "Menu", closeLabel: "Close", contactBtn: "Let's talk", newTag: "New", latestTitle: "MacBook Pro — 3D Product Film", watchLabel: "Watch",
     navWork: "Work", navWeb: "Websites", navAbout: "About", navProcess: "Process", navFaq: "FAQ", navContact: "Contact",
     menuFoot: "Get in touch",
     availability: "Available for video and web projects",
@@ -802,6 +802,8 @@ const COPY = {
     sentKicker: "Message sent", sentBody: "Thanks — I'll get back to you at the email you left. If it's urgent, ping me on Discord.",
     footer: "Motion graphics · Editing · Websites · Belgrade / remote", backTop: "Back to top ↑",
     works: [
+      { title: "MacBook Pro — 3D Product Film", tags: "3D · Product · UI", length: "0:54", video: "videos/macbook-ad.mp4", preview: "videos/previews/macbook-ad.mp4", poster: "videos/previews/macbook.jpg" },
+      { title: "AirPods Pro 3 — 3D Product Film", tags: "3D · Product · Blender", length: "0:28", video: "videos/airpods-ad.mp4", preview: "videos/previews/airpods-ad.mp4", poster: "videos/previews/airpods.jpg" },
       { title: "Apple Music — App Promo Concept", tags: "Motion · UI · Vertical", length: "0:22", video: "videos/apple-music.mp4", preview: "videos/previews/apple-music.mp4", poster: "videos/previews/apple.jpg" },
       { title: "Claude — App Promo Concept", tags: "Motion · UI · Product ad", length: "0:17", video: "videos/claude-ad.mp4", preview: "videos/previews/claude-ad.mp4", poster: "videos/previews/claude.jpg" },
       { title: "Microsoft Office — Logo Reveal", tags: "Branding · Logo", length: "0:22", video: "videos/office-ad.mp4", preview: "videos/previews/office-ad.mp4", poster: "videos/previews/office.jpg" },
@@ -830,7 +832,7 @@ const COPY = {
     ]
   },
   sr: {
-    themeLabel: "Promeni temu", langLabel: "Promeni jezik", menuLabel: "Meni", closeLabel: "Zatvori", contactBtn: "Piši mi", newTag: "Novo", latestTitle: "Apple Music — promo koncept aplikacije", watchLabel: "Pogledaj",
+    themeLabel: "Promeni temu", langLabel: "Promeni jezik", menuLabel: "Meni", closeLabel: "Zatvori", contactBtn: "Piši mi", newTag: "Novo", latestTitle: "MacBook Pro — 3D reklama proizvoda", watchLabel: "Pogledaj",
     navWork: "Radovi", navWeb: "Sajtovi", navAbout: "O meni", navProcess: "Proces", navFaq: "Pitanja", navContact: "Kontakt",
     menuFoot: "Javi se",
     availability: "Primam nove video i web projekte",
@@ -860,6 +862,8 @@ const COPY = {
     sentKicker: "Poruka je poslata", sentBody: "Hvala! Uskoro ću ti odgovoriti na email adresu iz forme. Ako je hitno, piši mi na Discordu.",
     footer: "Motion grafika · Montaža · Sajtovi · Beograd / rad na daljinu", backTop: "Na vrh ↑",
     works: [
+      { title: "MacBook Pro — 3D reklama proizvoda", tags: "3D · Proizvod · UI", length: "0:54", video: "videos/macbook-ad.mp4", preview: "videos/previews/macbook-ad.mp4", poster: "videos/previews/macbook.jpg" },
+      { title: "AirPods Pro 3 — 3D reklama proizvoda", tags: "3D · Proizvod · Blender", length: "0:28", video: "videos/airpods-ad.mp4", preview: "videos/previews/airpods-ad.mp4", poster: "videos/previews/airpods.jpg" },
       { title: "Apple Music — promo koncept aplikacije", tags: "Motion · UI · Vertikalni format", length: "0:22", video: "videos/apple-music.mp4", preview: "videos/previews/apple-music.mp4", poster: "videos/previews/apple.jpg" },
       { title: "Claude — promo koncept aplikacije", tags: "Motion · UI · Reklama", length: "0:17", video: "videos/claude-ad.mp4", preview: "videos/previews/claude-ad.mp4", poster: "videos/previews/claude.jpg" },
       { title: "Microsoft Office — animacija logotipa", tags: "Brending · Logo", length: "0:22", video: "videos/office-ad.mp4", preview: "videos/previews/office-ad.mp4", poster: "videos/previews/office.jpg" },
@@ -952,7 +956,7 @@ function renderWork(instant) {
   const works = t('works');
   $('#workCount').textContent = String(works.length).padStart(2, '0');
   $('#workCount').nextElementSibling.textContent = t('projects')(works.length);
-  grid.toggleAttribute('data-even', works.length % 2 === 0);
+  grid.toggleAttribute('data-tall', works.length % 3 === 1);
   works.forEach((w, i) => {
     const b = document.createElement('button');
     b.type = 'button';
